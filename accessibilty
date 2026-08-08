@@ -1,0 +1,1865 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Accessible AI Email Assistant for summarizing,
+        prioritizing, and organizing emails."
+    >
+
+    <title>AI Email Assistant - Accessibility</title>
+
+    <style>
+
+        /* =====================================================
+           ACCESSIBILITY VARIABLES
+        ===================================================== */
+
+        :root {
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --text: #172033;
+            --muted: #4b5563;
+            --primary: #3730a3;
+            --primary-hover: #312e81;
+            --border: #cbd5e1;
+            --focus: #f59e0b;
+            --success: #166534;
+            --danger: #991b1b;
+
+            --font-size: 16px;
+            --line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           HIGH CONTRAST MODE
+        ===================================================== */
+
+        body.high-contrast {
+            --bg: #000000;
+            --surface: #000000;
+            --text: #ffffff;
+            --muted: #ffffff;
+            --primary: #ffff00;
+            --primary-hover: #ffffff;
+            --border: #ffffff;
+            --focus: #00ffff;
+            --success: #00ff00;
+            --danger: #ff6666;
+        }
+
+
+        /* =====================================================
+           LARGE TEXT MODE
+        ===================================================== */
+
+        body.large-text {
+            --font-size: 20px;
+        }
+
+
+        /* =====================================================
+           GLOBAL RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            margin: 0;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: var(--bg);
+            color: var(--text);
+
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+
+        body.reduce-motion * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+
+        /* =====================================================
+           SKIP LINK
+        ===================================================== */
+
+        .skip-link {
+            position: absolute;
+            left: 10px;
+            top: -100px;
+
+            background: #000;
+            color: #fff;
+
+            padding: 12px 18px;
+            border-radius: 6px;
+
+            z-index: 9999;
+        }
+
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5
+                );
+
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 2.2rem;
+        }
+
+
+        header p {
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            padding: 12px;
+            margin: 0;
+        }
+
+
+        nav a {
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: underline;
+
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+
+        nav a:hover {
+            background: #e0e7ff;
+        }
+
+
+        /* =====================================================
+           FOCUS INDICATOR
+        ===================================================== */
+
+        :focus-visible {
+            outline:
+                4px solid var(--focus);
+
+            outline-offset: 3px;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+
+        /* =====================================================
+           ACCESSIBILITY TOOLBAR
+        ===================================================== */
+
+        .accessibility-toolbar {
+            background: var(--surface);
+
+            border:
+                2px solid var(--border);
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .toolbar-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+
+        button {
+            font: inherit;
+
+            border: 2px solid transparent;
+
+            border-radius: 7px;
+
+            padding: 10px 16px;
+
+            cursor: pointer;
+
+            background: var(--primary);
+            color: white;
+
+            font-weight: bold;
+        }
+
+
+        button:hover {
+            background: var(--primary-hover);
+        }
+
+
+        button.secondary {
+            background: #475569;
+        }
+
+
+        button.danger {
+            background: #b91c1c;
+        }
+
+
+        /* =====================================================
+           CARDS
+        ===================================================== */
+
+        .card {
+            background: var(--surface);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 14px;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+        }
+
+
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+
+        h3 {
+            margin-bottom: 8px;
+        }
+
+
+        .description {
+            color: var(--muted);
+        }
+
+
+        /* =====================================================
+           EMAIL FORM
+        ===================================================== */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+
+        .required {
+            color: var(--danger);
+        }
+
+
+        input,
+        textarea,
+        select {
+
+            width: 100%;
+
+            font: inherit;
+
+            color: var(--text);
+
+            background: var(--surface);
+
+            border:
+                2px solid var(--border);
+
+            border-radius: 7px;
+
+            padding: 12px;
+        }
+
+
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+
+        .help-text {
+            color: var(--muted);
+
+            font-size: 0.9em;
+
+            margin-top: 5px;
+        }
+
+
+        .error {
+            color: var(--danger);
+
+            font-weight: bold;
+
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+           DASHBOARD
+        ===================================================== */
+
+        .dashboard {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 18px;
+        }
+
+
+        .metric {
+            border:
+                2px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            background: var(--surface);
+        }
+
+
+        .metric-number {
+            font-size: 2rem;
+
+            font-weight: bold;
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           RESULT PANEL
+        ===================================================== */
+
+        .result {
+
+            background: var(--surface);
+
+            border:
+                2px solid var(--border);
+
+            border-radius: 10px;
+
+            padding: 20px;
+
+            margin-top: 20px;
+
+            overflow-wrap: anywhere;
+        }
+
+
+        .priority-high {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+
+        .priority-medium {
+            color: #92400e;
+            font-weight: bold;
+        }
+
+
+        .priority-low {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status {
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            margin-top: 15px;
+
+            font-weight: bold;
+        }
+
+
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* =====================================================
+           SCREEN READER ONLY
+        ===================================================== */
+
+        .sr-only {
+
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            padding: 0;
+            margin: -1px;
+
+            overflow: hidden;
+
+            clip: rect(0, 0, 0, 0);
+
+            white-space: nowrap;
+
+            border: 0;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            background: #111827;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+
+            margin-top: 30px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 700px) {
+
+            header h1 {
+                font-size: 1.7rem;
+            }
+
+            main {
+                padding: 20px 12px;
+            }
+
+            .toolbar-buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<!-- =========================================================
+     SKIP NAVIGATION
+========================================================= -->
+
+<a
+    href="#main-content"
+    class="skip-link">
+    Skip to main content
+</a>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <h1>
+        🤖 AI Email Assistant
+    </h1>
+
+    <p>
+        Accessible Email Management Dashboard
+    </p>
+
+</header>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav
+    aria-label="Main navigation">
+
+    <ul>
+
+        <li>
+            <a href="#dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#email-analyzer">
+                Email Analyzer
+            </a>
+        </li>
+
+        <li>
+            <a href="#results">
+                Results
+            </a>
+        </li>
+
+        <li>
+            <a href="#accessibility">
+                Accessibility
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<main id="main-content">
+
+    <!-- =====================================================
+         ACCESSIBILITY CONTROLS
+    ====================================================== -->
+
+    <section
+        id="accessibility"
+        class="accessibility-toolbar"
+        aria-labelledby="accessibility-title">
+
+        <h2 id="accessibility-title">
+            ♿ Accessibility Controls
+        </h2>
+
+        <p class="description">
+            Customize the interface for easier reading and
+            keyboard or screen-reader navigation.
+        </p>
+
+        <br>
+
+        <div
+            class="toolbar-buttons"
+            role="group"
+            aria-label="Accessibility settings">
+
+            <button
+                type="button"
+                id="fontButton"
+                aria-pressed="false">
+                🔠 Increase Text Size
+            </button>
+
+            <button
+                type="button"
+                id="contrastButton"
+                aria-pressed="false">
+                ◐ High Contrast
+            </button>
+
+            <button
+                type="button"
+                id="motionButton"
+                aria-pressed="false">
+                ⏸ Reduce Motion
+            </button>
+
+            <button
+                type="button"
+                class="secondary"
+                id="resetButton">
+                ↻ Reset Accessibility
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <section
+        id="dashboard"
+        class="card"
+        aria-labelledby="dashboard-title">
+
+        <h2 id="dashboard-title">
+            📊 Email Dashboard
+        </h2>
+
+        <div class="dashboard">
+
+            <div
+                class="metric"
+                role="status"
+                aria-live="polite">
+
+                <div
+                    class="metric-number"
+                    id="totalEmails">
+                    0
+                </div>
+
+                <div>
+                    Total Emails
+                </div>
+
+            </div>
+
+
+            <div
+                class="metric"
+                role="status"
+                aria-live="polite">
+
+                <div
+                    class="metric-number"
+                    id="highPriority">
+                    0
+                </div>
+
+                <div>
+                    High Priority
+                </div>
+
+            </div>
+
+
+            <div
+                class="metric"
+                role="status"
+                aria-live="polite">
+
+                <div
+                    class="metric-number"
+                    id="tasks">
+                    0
+                </div>
+
+                <div>
+                    Tasks
+                </div>
+
+            </div>
+
+
+            <div
+                class="metric"
+                role="status"
+                aria-live="polite">
+
+                <div
+                    class="metric-number"
+                    id="deadlines">
+                    0
+                </div>
+
+                <div>
+                    Deadlines
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EMAIL ANALYZER
+    ====================================================== -->
+
+    <section
+        id="email-analyzer"
+        class="card"
+        aria-labelledby="analyzer-title">
+
+        <h2 id="analyzer-title">
+            📧 Analyze Email
+        </h2>
+
+        <p
+            id="form-description"
+            class="description">
+
+            Enter an email to generate a summary,
+            priority, tasks, deadline, and reply.
+
+        </p>
+
+
+        <form
+            id="emailForm"
+            novalidate>
+
+            <!-- Sender -->
+
+            <div class="form-group">
+
+                <label for="sender">
+
+                    Sender Email
+                    <span
+                        class="required"
+                        aria-hidden="true">
+                        *
+                    </span>
+
+                </label>
+
+                <input
+                    id="sender"
+                    name="sender"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                    aria-required="true"
+                    aria-describedby="sender-help sender-error"
+                    placeholder="sender@example.com">
+
+                <div
+                    id="sender-help"
+                    class="help-text">
+
+                    Example:
+                    manager@example.com
+
+                </div>
+
+                <div
+                    id="sender-error"
+                    class="error"
+                    role="alert"
+                    aria-live="assertive">
+                </div>
+
+            </div>
+
+
+            <!-- Subject -->
+
+            <div class="form-group">
+
+                <label for="subject">
+
+                    Subject
+                    <span
+                        class="required"
+                        aria-hidden="true">
+                        *
+                    </span>
+
+                </label>
+
+                <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    maxlength="200"
+                    required
+                    aria-required="true"
+                    aria-describedby="subject-error"
+                    placeholder="Enter email subject">
+
+                <div
+                    id="subject-error"
+                    class="error"
+                    role="alert"
+                    aria-live="assertive">
+                </div>
+
+            </div>
+
+
+            <!-- Email body -->
+
+            <div class="form-group">
+
+                <label for="emailBody">
+
+                    Email Body
+                    <span
+                        class="required"
+                        aria-hidden="true">
+                        *
+                    </span>
+
+                </label>
+
+                <textarea
+                    id="emailBody"
+                    name="emailBody"
+                    maxlength="20000"
+                    required
+                    aria-required="true"
+                    aria-describedby="body-help body-counter body-error"
+                    placeholder="Paste the email content here..."></textarea>
+
+                <div
+                    id="body-help"
+                    class="help-text">
+
+                    Maximum 20,000 characters.
+
+                </div>
+
+                <div
+                    id="body-counter"
+                    class="help-text"
+                    aria-live="polite">
+                    0 / 20000 characters
+                </div>
+
+                <div
+                    id="body-error"
+                    class="error"
+                    role="alert"
+                    aria-live="assertive">
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary">
+
+                🤖 Analyze Email
+
+            </button>
+
+
+            <button
+                type="button"
+                class="secondary"
+                id="clearButton">
+
+                Clear Form
+
+            </button>
+
+        </form>
+
+
+        <!-- Screen reader announcement -->
+
+        <div
+            id="announcement"
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true">
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         RESULTS
+    ====================================================== -->
+
+    <section
+        id="results"
+        class="card"
+        aria-labelledby="results-title">
+
+        <h2 id="results-title">
+            🤖 AI Analysis Results
+        </h2>
+
+        <div
+            id="result"
+            class="result"
+            role="region"
+            aria-live="polite"
+            aria-label="Email analysis result"
+            tabindex="0">
+
+            No email analyzed yet.
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ACCESSIBILITY FEATURES
+    ====================================================== -->
+
+    <section
+        class="card"
+        aria-labelledby="features-title">
+
+        <h2 id="features-title">
+            ♿ Accessibility Features
+        </h2>
+
+        <ul>
+
+            <li>
+                Full keyboard navigation
+            </li>
+
+            <li>
+                Screen-reader compatible labels
+            </li>
+
+            <li>
+                ARIA live announcements
+            </li>
+
+            <li>
+                Skip-to-content navigation
+            </li>
+
+            <li>
+                Visible keyboard focus indicators
+            </li>
+
+            <li>
+                High-contrast mode
+            </li>
+
+            <li>
+                Adjustable text size
+            </li>
+
+            <li>
+                Reduced-motion support
+            </li>
+
+            <li>
+                Semantic HTML structure
+            </li>
+
+            <li>
+                Accessible form validation
+            </li>
+
+            <li>
+                Mobile-friendly layout
+            </li>
+
+        </ul>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <p>
+        AI Email Assistant © 2026
+    </p>
+
+    <p>
+        Designed with accessibility in mind.
+    </p>
+
+</footer>
+
+
+<script>
+
+"use strict";
+
+
+/* ============================================================
+   ELEMENT REFERENCES
+============================================================ */
+
+const body =
+    document.body;
+
+const emailForm =
+    document.getElementById("emailForm");
+
+const sender =
+    document.getElementById("sender");
+
+const subject =
+    document.getElementById("subject");
+
+const emailBody =
+    document.getElementById("emailBody");
+
+const result =
+    document.getElementById("result");
+
+const announcement =
+    document.getElementById("announcement");
+
+
+/* ============================================================
+   ACCESSIBILITY SETTINGS
+============================================================ */
+
+const fontButton =
+    document.getElementById("fontButton");
+
+const contrastButton =
+    document.getElementById("contrastButton");
+
+const motionButton =
+    document.getElementById("motionButton");
+
+const resetButton =
+    document.getElementById("resetButton");
+
+
+fontButton.addEventListener(
+    "click",
+    function () {
+
+        const enabled =
+            body.classList.toggle(
+                "large-text"
+            );
+
+        fontButton.setAttribute(
+            "aria-pressed",
+            String(enabled)
+        );
+
+        announce(
+            enabled
+                ? "Large text enabled."
+                : "Large text disabled."
+        );
+
+    }
+);
+
+
+contrastButton.addEventListener(
+    "click",
+    function () {
+
+        const enabled =
+            body.classList.toggle(
+                "high-contrast"
+            );
+
+        contrastButton.setAttribute(
+            "aria-pressed",
+            String(enabled)
+        );
+
+        announce(
+            enabled
+                ? "High contrast enabled."
+                : "High contrast disabled."
+        );
+
+    }
+);
+
+
+motionButton.addEventListener(
+    "click",
+    function () {
+
+        const enabled =
+            body.classList.toggle(
+                "reduce-motion"
+            );
+
+        motionButton.setAttribute(
+            "aria-pressed",
+            String(enabled)
+        );
+
+        announce(
+            enabled
+                ? "Reduced motion enabled."
+                : "Reduced motion disabled."
+        );
+
+    }
+);
+
+
+resetButton.addEventListener(
+    "click",
+    function () {
+
+        body.classList.remove(
+            "large-text",
+            "high-contrast",
+            "reduce-motion"
+        );
+
+        fontButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        contrastButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        motionButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        announce(
+            "Accessibility settings reset."
+        );
+
+    }
+);
+
+
+/* ============================================================
+   CHARACTER COUNTER
+============================================================ */
+
+emailBody.addEventListener(
+    "input",
+    function () {
+
+        const count =
+            emailBody.value.length;
+
+        document.getElementById(
+            "body-counter"
+        ).textContent =
+            `${count} / 20000 characters`;
+
+    }
+);
+
+
+/* ============================================================
+   ACCESSIBLE ANNOUNCEMENT
+============================================================ */
+
+function announce(message) {
+
+    announcement.textContent = "";
+
+    setTimeout(
+        function () {
+            announcement.textContent =
+                message;
+        },
+        50
+    );
+
+}
+
+
+/* ============================================================
+   FORM ERROR HANDLING
+============================================================ */
+
+function clearErrors() {
+
+    document.getElementById(
+        "sender-error"
+    ).textContent = "";
+
+    document.getElementById(
+        "subject-error"
+    ).textContent = "";
+
+    document.getElementById(
+        "body-error"
+    ).textContent = "";
+
+}
+
+
+function validateForm() {
+
+    clearErrors();
+
+    let valid = true;
+
+
+    /* Sender */
+
+    if (!sender.value.trim()) {
+
+        document.getElementById(
+            "sender-error"
+        ).textContent =
+            "Please enter the sender email.";
+
+        sender.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        valid = false;
+
+    }
+
+    else if (
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            .test(sender.value.trim())
+    ) {
+
+        document.getElementById(
+            "sender-error"
+        ).textContent =
+            "Please enter a valid email address.";
+
+        sender.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        valid = false;
+
+    }
+
+    else {
+
+        sender.setAttribute(
+            "aria-invalid",
+            "false"
+        );
+
+    }
+
+
+    /* Subject */
+
+    if (!subject.value.trim()) {
+
+        document.getElementById(
+            "subject-error"
+        ).textContent =
+            "Please enter an email subject.";
+
+        subject.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        valid = false;
+
+    }
+
+    else {
+
+        subject.setAttribute(
+            "aria-invalid",
+            "false"
+        );
+
+    }
+
+
+    /* Body */
+
+    if (!emailBody.value.trim()) {
+
+        document.getElementById(
+            "body-error"
+        ).textContent =
+            "Please enter the email body.";
+
+        emailBody.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        valid = false;
+
+    }
+
+    else {
+
+        emailBody.setAttribute(
+            "aria-invalid",
+            "false"
+        );
+
+    }
+
+
+    return valid;
+
+}
+
+
+/* ============================================================
+   SAFE TEXT PROCESSING
+============================================================ */
+
+function cleanText(text) {
+
+    return text
+        .replace(
+            /<script[\s\S]*?<\/script>/gi,
+            ""
+        )
+        .replace(
+            /<iframe[\s\S]*?<\/iframe>/gi,
+            ""
+        )
+        .trim();
+
+}
+
+
+/* ============================================================
+   BASIC AI EMAIL ANALYSIS
+============================================================ */
+
+function analyzeEmail(
+    senderText,
+    subjectText,
+    bodyText
+) {
+
+    const text =
+        (
+            subjectText +
+            " " +
+            bodyText
+        ).toLowerCase();
+
+
+    /* Priority */
+
+    let priority = "Low";
+
+    if (
+        text.includes("urgent") ||
+        text.includes("asap") ||
+        text.includes("immediately") ||
+        text.includes("deadline")
+    ) {
+
+        priority = "High";
+
+    }
+
+    else if (
+        text.includes("meeting") ||
+        text.includes("reminder") ||
+        text.includes("confirm") ||
+        text.includes("assignment")
+    ) {
+
+        priority = "Medium";
+
+    }
+
+
+    /* Category */
+
+    let category = "General";
+
+    if (
+        text.includes("assignment") ||
+        text.includes("professor") ||
+        text.includes("university")
+    ) {
+
+        category = "Academic";
+
+    }
+
+    else if (
+        text.includes("meeting") ||
+        text.includes("conference")
+    ) {
+
+        category = "Meeting";
+
+    }
+
+    else if (
+        text.includes("interview") ||
+        text.includes("recruiter") ||
+        text.includes("job")
+    ) {
+
+        category = "Job";
+
+    }
+
+    else if (
+        text.includes("payment") ||
+        text.includes("invoice") ||
+        text.includes("bank")
+    ) {
+
+        category = "Finance";
+
+    }
+
+    else if (
+        text.includes("sale") ||
+        text.includes("offer") ||
+        text.includes("discount")
+    ) {
+
+        category = "Marketing";
+
+    }
+
+
+    /* Tasks */
+
+    const tasks = [];
+
+    if (
+        text.includes("submit") ||
+        text.includes("send") ||
+        text.includes("prepare") ||
+        text.includes("update") ||
+        text.includes("complete")
+    ) {
+
+        tasks.push(
+            "Action required from user"
+        );
+
+    }
+
+
+    /* Deadline */
+
+    const deadlines = [];
+
+    const deadlineWords = [
+        "today",
+        "tomorrow",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
+        "deadline"
+    ];
+
+
+    deadlineWords.forEach(
+        word => {
+
+            if (text.includes(word)) {
+                deadlines.push(word);
+            }
+
+        }
+    );
+
+
+    /* Summary */
+
+    let summary =
+        bodyText.replace(
+            /\s+/g,
+            " "
+        );
+
+
+    if (summary.length > 300) {
+
+        summary =
+            summary.substring(
+                0,
+                300
+            ) + "...";
+
+    }
+
+
+    /* Smart Reply */
+
+    let reply =
+        "Thank you for your email. I have reviewed the information and will take the necessary action.";
+
+    if (priority === "High") {
+
+        reply =
+            "Thank you for the update. I acknowledge the request and will take the required action as soon as possible.";
+
+    }
+
+
+    return {
+        priority,
+        category,
+        tasks,
+        deadlines,
+        summary,
+        reply
+    };
+
+}
+
+
+/* ============================================================
+   FORM SUBMISSION
+============================================================ */
+
+emailForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+
+        if (!validateForm()) {
+
+            announce(
+                "Form contains errors. Please review the highlighted fields."
+            );
+
+            return;
+
+        }
+
+
+        const safeSender =
+            cleanText(
+                sender.value
+            );
+
+        const safeSubject =
+            cleanText(
+                subject.value
+            );
+
+        const safeBody =
+            cleanText(
+                emailBody.value
+            );
+
+
+        const analysis =
+            analyzeEmail(
+                safeSender,
+                safeSubject,
+                safeBody
+            );
+
+
+        /*
+            IMPORTANT:
+            Use textContent rather than innerHTML
+            for untrusted email/AI content.
+        */
+
+        result.textContent =
+`
+EMAIL SUMMARY
+${analysis.summary}
+
+
+PRIORITY
+${analysis.priority}
+
+
+CATEGORY
+${analysis.category}
+
+
+TASKS
+${
+    analysis.tasks.length
+        ? analysis.tasks
+            .map(
+                task => "✓ " + task
+            )
+            .join("\n")
+        : "No tasks detected."
+}
+
+
+DEADLINES
+${
+    analysis.deadlines.length
+        ? analysis.deadlines.join(", ")
+        : "No deadlines detected."
+}
+
+
+SMART REPLY
+${analysis.reply}
+`;
+
+
+        /* Dashboard */
+
+        const total =
+            Number(
+                document.getElementById(
+                    "totalEmails"
+                ).textContent
+            ) + 1;
+
+        document.getElementById(
+            "totalEmails"
+        ).textContent = total;
+
+
+        if (
+            analysis.priority === "High"
+        ) {
+
+            const high =
+                Number(
+                    document.getElementById(
+                        "highPriority"
+                    ).textContent
+                ) + 1;
+
+            document.getElementById(
+                "highPriority"
+            ).textContent = high;
+
+        }
+
+
+        if (analysis.tasks.length) {
+
+            const tasks =
+                Number(
+                    document.getElementById(
+                        "tasks"
+                    ).textContent
+                ) + analysis.tasks.length;
+
+            document.getElementById(
+                "tasks"
+            ).textContent = tasks;
+
+        }
+
+
+        if (analysis.deadlines.length) {
+
+            const deadlines =
+                Number(
+                    document.getElementById(
+                        "deadlines"
+                    ).textContent
+                ) + analysis.deadlines.length;
+
+            document.getElementById(
+                "deadlines"
+            ).textContent = deadlines;
+
+        }
+
+
+        announce(
+            "Email analysis completed successfully."
+        );
+
+
+        /*
+            Move keyboard focus to results.
+        */
+
+        result.focus();
+
+    }
+);
+
+
+/* ============================================================
+   CLEAR FORM
+============================================================ */
+
+document.getElementById(
+    "clearButton"
+).addEventListener(
+    "click",
+    function () {
+
+        emailForm.reset();
+
+        clearErrors();
+
+        document.getElementById(
+            "body-counter"
+        ).textContent =
+            "0 / 20000 characters";
+
+        result.textContent =
+            "No email analyzed yet.";
+
+        announce(
+            "Email form cleared."
+        );
+
+        sender.focus();
+
+    }
+);
+
+
+/* ============================================================
+   KEYBOARD ACCESSIBILITY
+============================================================ */
+
+/*
+    Escape returns focus to the main content.
+*/
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            document
+                .getElementById(
+                    "main-content"
+                )
+                .focus();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```
