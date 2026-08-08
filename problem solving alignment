@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Assistant - Problem Statement Alignment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #4f46e5;
+            margin-bottom: 18px;
+            font-size: 28px;
+        }
+
+        h3 {
+            margin: 20px 0 10px;
+            color: #374151;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            padding: 22px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: #fafafa;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .feature h3 {
+            margin-top: 0;
+            color: #4f46e5;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .priority {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .flow-box {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: 1px solid #c7d2fe;
+        }
+
+        .arrow {
+            font-size: 25px;
+            color: #6b7280;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+            border-left: 5px solid #4f46e5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #111827;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            section {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Email Assistant</h1>
+    <p>
+        Problem Statement Alignment & Solution Overview
+    </p>
+</header>
+
+<div class="container">
+
+    <!-- Problem Statement -->
+    <section>
+        <h2>1. Problem Statement</h2>
+
+        <p>
+            Professionals and students receive a large volume of emails every day,
+            making it difficult to identify important communications, respond on time,
+            track tasks, and remember deadlines.
+        </p>
+
+        <br>
+
+        <p>
+            Manually reading and organizing emails is time-consuming and can result
+            in missed opportunities, delayed responses, and overlooked action items.
+        </p>
+
+        <br>
+
+        <p>
+            The <strong>AI Email Assistant</strong> solves this problem by automatically
+            analyzing incoming emails and converting unstructured email content into
+            concise, actionable information.
+        </p>
+    </section>
+
+    <!-- Proposed Solution -->
+    <section>
+        <h2>2. Proposed Solution</h2>
+
+        <p>
+            The proposed solution is an AI-powered web application that uses
+            <strong>Artificial Intelligence, Natural Language Processing (NLP),
+            and Prompt Engineering</strong> to intelligently analyze emails.
+        </p>
+
+        <div class="flow">
+            <div class="flow-box">📧 Email</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">🤖 AI Analysis</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">📊 Insights</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">✅ Action</div>
+        </div>
+    </section>
+
+    <!-- Core Features -->
+    <section>
+        <h2>3. Core Feature Alignment</h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">📧</div>
+                <h3>Email Summarization</h3>
+                <p>
+                    Converts lengthy emails into concise summaries containing
+                    only the most important information.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🚨</div>
+                <h3>Priority Detection</h3>
+                <p>
+                    Classifies emails as
+                    <strong>Low, Medium, or High</strong> priority.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🗂️</div>
+                <h3>Email Categorization</h3>
+                <p>
+                    Organizes emails into categories such as Work, Academic,
+                    Finance, Meeting, Personal, and Marketing.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>Task Extraction</h3>
+                <p>
+                    Identifies actions and responsibilities hidden inside
+                    natural-language emails.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⏰</div>
+                <h3>Deadline Extraction</h3>
+                <p>
+                    Detects important dates, times, due dates, and scheduling
+                    information.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>Smart Reply</h3>
+                <p>
+                    Generates context-aware reply suggestions based on the
+                    email's intent and tone.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Spam & Phishing Detection</h3>
+                <p>
+                    Identifies suspicious messages and warns users about
+                    potential phishing attempts.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🌐</div>
+                <h3>Multi-language Support</h3>
+                <p>
+                    Enables email analysis and response generation in
+                    multiple languages.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Problem Alignment Table -->
+    <section>
+        <h2>4. Problem-to-Solution Alignment</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>Feature</th>
+                        <th>How It Helps</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Long emails take time to read</td>
+                        <td>📧 Summarization</td>
+                        <td>Provides concise and useful summaries</td>
+                    </tr>
+
+                    <tr>
+                        <td>Important emails can be missed</td>
+                        <td>🚨 Priority Detection</td>
+                        <td>Highlights urgent communications</td>
+                    </tr>
+
+                    <tr>
+                        <td>Inbox contains different types of emails</td>
+                        <td>🗂️ Categorization</td>
+                        <td>Automatically organizes emails</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tasks are hidden in email content</td>
+                        <td>✅ Task Extraction</td>
+                        <td>Converts text into actionable tasks</td>
+                    </tr>
+
+                    <tr>
+                        <td>Deadlines are easily forgotten</td>
+                        <td>⏰ Deadline Extraction</td>
+                        <td>Identifies important dates and times</td>
+                    </tr>
+
+                    <tr>
+                        <td>Writing replies takes time</td>
+                        <td>🤖 Smart Reply</td>
+                        <td>Generates contextual responses</td>
+                    </tr>
+
+                    <tr>
+                        <td>Phishing emails can be dangerous</td>
+                        <td>🛡️ Security Detection</td>
+                        <td>Warns users about suspicious emails</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- AI Alignment -->
+    <section>
+        <h2>5. AI & Prompt Engineering Alignment</h2>
+
+        <h3>📧 Summarization Prompt</h3>
+        <p>
+            The AI identifies the main purpose, important facts, actions,
+            and deadlines while removing unnecessary information.
+        </p>
+
+        <h3>🚨 Priority Detection Prompt</h3>
+        <p>
+            The AI evaluates urgency, deadlines, sender importance,
+            required actions, and potential consequences to classify
+            the email as Low, Medium, or High priority.
+        </p>
+
+        <h3>✅ Task & Deadline Extraction Prompt</h3>
+        <p>
+            The AI identifies actionable statements and converts them
+            into structured tasks and deadlines.
+        </p>
+
+        <h3>🛡️ Spam/Phishing Prompt</h3>
+        <p>
+            The AI checks for suspicious urgency, requests for sensitive
+            information, suspicious links, impersonation, and other
+            phishing indicators.
+        </p>
+
+        <h3>🤖 Smart Reply Prompt</h3>
+        <p>
+            The AI analyzes the email context, intent, and tone to
+            generate a suitable and professional response.
+        </p>
+    </section>
+
+    <!-- Input -->
+    <section>
+        <h2>6. Expected Input</h2>
+
+        <pre>
+Sender
+Subject
+Email Body
+Date / Time
+Attachments (Optional)
+        </pre>
+    </section>
+
+    <!-- Example -->
+    <section>
+        <h2>7. Example Analysis</h2>
+
+        <h3>📩 Input Email</h3>
+
+        <pre>
+Subject: URGENT – Project Presentation
+
+Hi Alok,
+
+The client presentation has been moved to tomorrow at
+10:00 AM. Please update the slides and send the final
+version by 8:00 PM today.
+
+Regards,
+Team Lead
+        </pre>
+
+        <h3>🤖 AI Output</h3>
+
+        <pre>
+Summary:
+Client presentation has been moved to tomorrow at 10 AM.
+Final slides are required by 8 PM today.
+
+Priority:
+HIGH
+
+Category:
+WORK
+
+Tasks:
+✓ Update presentation slides
+✓ Send final presentation
+
+Deadline:
+Today – 8:00 PM
+
+Spam/Phishing:
+SAFE
+
+Suggested Reply:
+"Sure, I'll update the presentation and send the final
+version by 8 PM today."
+        </pre>
+    </section>
+
+    <!-- Test Alignment -->
+    <section>
+        <h2>8. Test Case Alignment</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test Case</th>
+                        <th>Scenario</th>
+                        <th>Features Tested</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>EMAIL-001</td>
+                        <td>Urgent Client Presentation</td>
+                        <td>Summary, Priority, Tasks, Deadline</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-002</td>
+                        <td>Academic Assignment</td>
+                        <td>Category, Deadline, Tasks</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-003</td>
+                        <td>Project Meeting</td>
+                        <td>Meeting, Tasks, Schedule</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-004</td>
+                        <td>Personal Invitation</td>
+                        <td>Category, Smart Reply</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-005</td>
+                        <td>Credit Card Payment</td>
+                        <td>Finance, Priority, Deadline</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-006</td>
+                        <td>Phishing Email</td>
+                        <td>Spam/Phishing, Priority</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-007</td>
+                        <td>Marketing Offer</td>
+                        <td>Marketing, Priority</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-008</td>
+                        <td>Job Interview</td>
+                        <td>Recruitment, Deadline, Reply</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-009</td>
+                        <td>Support Ticket</td>
+                        <td>Task Extraction, Smart Reply</td>
+                    </tr>
+
+                    <tr>
+                        <td>EMAIL-010</td>
+                        <td>Spanish Project Meeting</td>
+                        <td>Multi-language, Meeting, Tasks</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Success Criteria -->
+    <section>
+        <h2>9. Success Criteria</h2>
+
+        <ul>
+            <li>Summarize emails without losing critical information.</li>
+            <li>Identify urgent and high-priority communications.</li>
+            <li>Correctly categorize emails.</li>
+            <li>Extract actionable tasks.</li>
+            <li>Identify explicit and implicit deadlines.</li>
+            <li>Detect suspicious or phishing-related emails.</li>
+            <li>Generate useful context-aware replies.</li>
+            <li>Support multiple languages where possible.</li>
+            <li>Present insights through a simple dashboard.</li>
+            <li>Reduce the time required to manually process emails.</li>
+        </ul>
+    </section>
+
+    <!-- Expected Outcome -->
+    <section class="success">
+        <h2>10. Expected Outcome</h2>
+
+        <p>
+            The final application will transform a cluttered inbox into
+            an actionable workspace.
+        </p>
+
+        <br>
+
+        <p><strong>What is this email about?</strong> → Summary</p>
+        <p><strong>How important is it?</strong> → Priority</p>
+        <p><strong>What type of email is it?</strong> → Category</p>
+        <p><strong>What do I need to do?</strong> → Tasks</p>
+        <p><strong>When do I need to do it?</strong> → Deadline</p>
+        <p><strong>Is it safe?</strong> → Spam/Phishing Detection</p>
+        <p><strong>How should I respond?</strong> → Smart Reply</p>
+
+        <br>
+
+        <p>
+            This directly aligns the implementation with the challenge
+            objective of using <strong>AI, NLP, reasoning, and prompt
+            engineering</strong> to create a faster, smarter, and more
+            organized email management experience.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>🤖 AI Email Assistant | Problem Statement Alignment</p>
+</footer>
+
+</body>
+</html>
+```
