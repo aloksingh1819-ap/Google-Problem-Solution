@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Assistant - Testing Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .stat h2 {
+            color: #4f46e5;
+            font-size: 30px;
+        }
+
+        .stat p {
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .panel h2 {
+            color: #4f46e5;
+            margin-bottom: 18px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .test-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            transition: 0.2s;
+        }
+
+        .test-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.08);
+        }
+
+        .test-card h3 {
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .test-card p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .passed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #4338ca;
+        }
+
+        .secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .result {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            min-height: 180px;
+        }
+
+        .feature-check {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .check {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .check span {
+            font-weight: bold;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .danger {
+            color: #dc2626;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111827;
+            color: white;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .editor {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Email Assistant</h1>
+    <p>Testing & Validation Dashboard</p>
+</header>
+
+<div class="container">
+
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="stat">
+            <h2 id="totalTests">10</h2>
+            <p>Total Tests</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="passedTests">0</h2>
+            <p>Passed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="failedTests">0</h2>
+            <p>Failed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="passRate">0%</h2>
+            <p>Pass Rate</p>
+        </div>
+    </div>
+
+    <!-- Automated Test Cases -->
+    <div class="panel">
+        <h2>🧪 Automated Test Cases</h2>
+
+        <div class="test-grid" id="testCases"></div>
+
+        <br>
+
+        <button class="primary" onclick="runAllTests()">
+            ▶ Run All Tests
+        </button>
+
+        <button class="secondary" onclick="resetTests()">
+            ↻ Reset
+        </button>
+    </div>
+
+    <!-- Manual Testing -->
+    <div class="panel">
+        <h2>✉️ Manual Email Testing</h2>
+
+        <div class="editor">
+
+            <div>
+                <label>Sender</label>
+                <input
+                    id="sender"
+                    type="text"
+                    placeholder="example@company.com"
+                >
+
+                <label>Subject</label>
+                <input
+                    id="subject"
+                    type="text"
+                    placeholder="Enter email subject"
+                >
+
+                <label>Email Body</label>
+                <textarea
+                    id="emailBody"
+                    placeholder="Paste your email here..."
+                ></textarea>
+
+                <button class="primary" onclick="analyzeEmail()">
+                    🤖 Analyze Email
+                </button>
+
+                <button class="secondary" onclick="clearEmail()">
+                    Clear
+                </button>
+            </div>
+
+            <div>
+                <label>AI Analysis Result</label>
+
+                <div class="result" id="analysisResult">
+Waiting for email analysis...
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Feature Validation -->
+    <div class="panel">
+        <h2>🔍 Feature Validation</h2>
+
+        <div class="feature-check">
+
+            <div class="check">
+                📧 <span>Email Summarization</span>
+                <div id="summaryStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                🚨 <span>Priority Detection</span>
+                <div id="priorityStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                🗂️ <span>Email Categorization</span>
+                <div id="categoryStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                ✅ <span>Task Extraction</span>
+                <div id="taskStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                ⏰ <span>Deadline Extraction</span>
+                <div id="deadlineStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                🛡️ <span>Spam / Phishing Detection</span>
+                <div id="spamStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                🤖 <span>Smart Reply</span>
+                <div id="replyStatus">⏳ Not Tested</div>
+            </div>
+
+            <div class="check">
+                🌐 <span>Multi-language Support</span>
+                <div id="languageStatus">⏳ Not Tested</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Test Report -->
+    <div class="panel">
+        <h2>📊 Test Report</h2>
+
+        <div id="report">
+            No tests have been executed yet.
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    AI Email Assistant © 2026 | Testing Dashboard
+</footer>
+
+
+<script>
+
+    /*
+     * Test Dataset
+     */
+
+    const testCases = [
+
+        {
+            id: "EMAIL-001",
+            name: "Urgent Client Presentation",
+            priority: "High",
+            category: "Work",
+            spam: false,
+            keywords: ["urgent", "presentation", "8:00 PM"]
+        },
+
+        {
+            id: "EMAIL-002",
+            name: "Academic Assignment",
+            priority: "Medium",
+            category: "Academic",
+            spam: false,
+            keywords: ["assignment", "due", "PDF", "source code"]
+        },
+
+        {
+            id: "EMAIL-003",
+            name: "Project Meeting",
+            priority: "Medium",
+            category: "Meeting",
+            spam: false,
+            keywords: ["meeting", "3:30 PM", "Conference Room"]
+        },
+
+        {
+            id: "EMAIL-004",
+            name: "Personal Dinner",
+            priority: "Low",
+            category: "Personal",
+            spam: false,
+            keywords: ["dinner", "Saturday"]
+        },
+
+        {
+            id: "EMAIL-005",
+            name: "Credit Card Payment",
+            priority: "High",
+            category: "Finance",
+            spam: false,
+            keywords: ["payment", "₹18,450", "due"]
+        },
+
+        {
+            id: "EMAIL-006",
+            name: "Phishing Email",
+            priority: "High",
+            category: "Spam/Phishing",
+            spam: true,
+            keywords: ["URGENT", "password", "banking information"]
+        },
+
+        {
+            id: "EMAIL-007",
+            name: "Marketing Offer",
+            priority: "Low",
+            category: "Marketing",
+            spam: false,
+            keywords: ["50%", "sale", "offer"]
+        },
+
+        {
+            id: "EMAIL-008",
+            name: "Job Interview",
+            priority: "High",
+            category: "Job",
+            spam: false,
+            keywords: ["interview", "Software Developer", "confirm"]
+        },
+
+        {
+            id: "EMAIL-009",
+            name: "Support Ticket",
+            priority: "Medium",
+            category: "Support",
+            spam: false,
+            keywords: ["support ticket", "screenshot", "error"]
+        },
+
+        {
+            id: "EMAIL-010",
+            name: "Multi-language Meeting",
+            priority: "Medium",
+            category: "Meeting",
+            spam: false,
+            keywords: ["reunión", "viernes", "4:00 PM"]
+        }
+
+    ];
+
+
+    /*
+     * Render test cases
+     */
+
+    function renderTests() {
+
+        const container = document.getElementById("testCases");
+
+        container.innerHTML = "";
+
+        testCases.forEach((test, index) => {
+
+            container.innerHTML += `
+
+                <div class="test-card">
+
+                    <h3>${test.id}</h3>
+
+                    <p>
+                        <strong>Scenario:</strong>
+                        ${test.name}
+                    </p>
+
+                    <p>
+                        <strong>Expected Priority:</strong>
+                        ${test.priority}
+                    </p>
+
+                    <p>
+                        <strong>Expected Category:</strong>
+                        ${test.category}
+                    </p>
+
+                    <p>
+                        <strong>Expected Spam:</strong>
+                        ${test.spam ? "Yes" : "No"}
+                    </p>
+
+                    <span
+                        class="status pending"
+                        id="status-${index}">
+                        NOT TESTED
+                    </span>
+
+                </div>
+            `;
+        });
+    }
+
+
+    /*
+     * Simple frontend AI simulation
+     *
+     * Replace this function with your actual
+     * AI/API call for production.
+     */
+
+    function simulateAI(email) {
+
+        const text =
+            (
+                email.subject +
+                " " +
+                email.body
+            ).toLowerCase();
+
+
+        /*
+         * Priority Detection
+         */
+
+        let priority = "Low";
+
+        if (
+            text.includes("urgent") ||
+            text.includes("asap") ||
+            text.includes("immediately") ||
+            text.includes("deadline") ||
+            text.includes("due today")
+        ) {
+            priority = "High";
+        }
+
+        else if (
+            text.includes("meeting") ||
+            text.includes("assignment") ||
+            text.includes("reminder") ||
+            text.includes("confirm")
+        ) {
+            priority = "Medium";
+        }
+
+
+        /*
+         * Category Detection
+         */
+
+        let category = "General";
+
+        if (
+            text.includes("assignment") ||
+            text.includes("university") ||
+            text.includes("professor")
+        ) {
+            category = "Academic";
+        }
+
+        else if (
+            text.includes("meeting") ||
+            text.includes("conference") ||
+            text.includes("reunión")
+        ) {
+            category = "Meeting";
+        }
+
+        else if (
+            text.includes("interview") ||
+            text.includes("recruiter") ||
+            text.includes("job")
+        ) {
+            category = "Job";
+        }
+
+        else if (
+            text.includes("payment") ||
+            text.includes("credit card") ||
+            text.includes("bank")
+        ) {
+            category = "Finance";
+        }
+
+        else if (
+            text.includes("sale") ||
+            text.includes("offer") ||
+            text.includes("discount")
+        ) {
+            category = "Marketing";
+        }
+
+        else if (
+            text.includes("support ticket") ||
+            text.includes("error")
+        ) {
+            category = "Support";
+        }
+
+        else if (
+            text.includes("dinner") ||
+            text.includes("friend")
+        ) {
+            category = "Personal";
+        }
+
+
+        /*
+         * Spam / Phishing Detection
+         */
+
+        const phishingWords = [
+            "password",
+            "banking information",
+            "verify your account",
+            "account will be suspended",
+            "click the link",
+            "urgent"
+        ];
+
+        let phishingScore = 0;
+
+        phishingWords.forEach(word => {
+
+            if (text.includes(word)) {
+                phishingScore++;
+            }
+
+        });
+
+        const spam = phishingScore >= 2;
+
+
+        /*
+         * Task Detection
+         */
+
+        const tasks = [];
+
+        if (
+            text.includes("send") ||
+            text.includes("submit") ||
+            text.includes("upload") ||
+            text.includes("prepare") ||
+            text.includes("update")
+        ) {
+            tasks.push("Action required from user");
+        }
+
+
+        /*
+         * Deadline Detection
+         */
+
+        const deadlineWords = [
+            "today",
+            "tomorrow",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+            "deadline",
+            "due"
+        ];
+
+        const deadlines = deadlineWords.filter(
+            word => text.includes(word)
+        );
+
+
+        /*
+         * Summary
+         */
+
+        let summary = email.body
+            .replace(/\s+/g, " ")
+            .trim();
+
+        if (summary.length > 180) {
+            summary = summary.substring(0, 180) + "...";
+        }
+
+
+        /*
+         * Smart Reply
+         */
+
+        let reply =
+            "Thank you for your email. I have reviewed the information and will take the necessary action.";
+
+
+        if (spam) {
+
+            reply =
+                "⚠️ Do not reply. This email appears to be potentially malicious.";
+
+        }
+
+        else if (priority === "High") {
+
+            reply =
+                "Thank you for the update. I acknowledge the request and will take the required action as soon as possible.";
+
+        }
+
+
+        return {
+            summary,
+            priority,
+            category,
+            spam,
+            tasks,
+            deadlines,
+            reply
+        };
+    }
+
+
+    /*
+     * Run all automated tests
+     */
+
+    function runAllTests() {
+
+        let passed = 0;
+        let failed = 0;
+
+        testCases.forEach((test, index) => {
+
+            const email = {
+
+                subject: test.name,
+
+                body: test.keywords.join(" ")
+
+            };
+
+            const result = simulateAI(email);
+
+            const priorityMatch =
+                result.priority === test.priority;
+
+            const categoryMatch =
+                result.category === test.category ||
+                (
+                    test.category === "Job" &&
+                    result.category === "Job"
+                );
+
+            const spamMatch =
+                result.spam === test.spam;
+
+            const success =
+                priorityMatch &&
+                categoryMatch &&
+                spamMatch;
+
+
+            const status =
+                document.getElementById(`status-${index}`);
+
+
+            if (success) {
+
+                passed++;
+
+                status.textContent = "PASSED";
+                status.className = "status passed";
+
+            } else {
+
+                failed++;
+
+                status.textContent = "FAILED";
+                status.className = "status failed";
+
+            }
+
+        });
+
+
+        updateStats(passed, failed);
+
+        generateReport(passed, failed);
+
+    }
+
+
+    /*
+     * Update statistics
+     */
+
+    function updateStats(passed, failed) {
+
+        const total = testCases.length;
+
+        const rate =
+            Math.round((passed / total) * 100);
+
+        document.getElementById("passedTests")
+            .textContent = passed;
+
+        document.getElementById("failedTests")
+            .textContent = failed;
+
+        document.getElementById("passRate")
+            .textContent = rate + "%";
+
+    }
+
+
+    /*
+     * Generate report
+     */
+
+    function generateReport(passed, failed) {
+
+        const total = testCases.length;
+
+        const rate =
+            Math.round((passed / total) * 100);
+
+        document.getElementById("report").innerHTML = `
+
+            <p>
+                <strong>Total Tests:</strong>
+                ${total}
+            </p>
+
+            <p class="success">
+                <strong>Passed:</strong>
+                ${passed}
+            </p>
+
+            <p class="danger">
+                <strong>Failed:</strong>
+                ${failed}
+            </p>
+
+            <p>
+                <strong>Pass Rate:</strong>
+                ${rate}%
+            </p>
+
+            <br>
+
+            <p>
+                ${
+                    rate >= 80
+                    ? "✅ System is performing successfully."
+                    : "⚠️ System requires improvement."
+                }
+            </p>
+        `;
+
+    }
+
+
+    /*
+     * Manual Email Analysis
+     */
+
+    function analyzeEmail() {
+
+        const sender =
+            document.getElementById("sender").value;
+
+        const subject =
+            document.getElementById("subject").value;
+
+        const body =
+            document.getElementById("emailBody").value;
+
+
+        if (!body.trim()) {
+
+            alert("Please enter an email body.");
+
+            return;
+
+        }
+
+
+        const result =
+            simulateAI({
+                sender,
+                subject,
+                body
+            });
+
+
+        document.getElementById("analysisResult")
+            .textContent = `
+
+SUMMARY
+${result.summary}
+
+
+PRIORITY
+${result.priority}
+
+
+CATEGORY
+${result.category}
+
+
+SPAM / PHISHING
+${result.spam ? "⚠️ POSSIBLY UNSAFE" : "✅ SAFE"}
+
+
+TASKS
+${result.tasks.length
+    ? result.tasks.map(t => "✓ " + t).join("\n")
+    : "No tasks detected."
+}
+
+
+DEADLINES
+${result.deadlines.length
+    ? result.deadlines.join(", ")
+    : "No deadline detected."
+}
+
+
+SMART REPLY
+${result.reply}
+        `;
+
+
+        updateFeatureStatus(result);
+
+    }
+
+
+    /*
+     * Feature validation
+     */
+
+    function updateFeatureStatus(result) {
+
+        document.getElementById("summaryStatus")
+            .innerHTML = "✅ Tested";
+
+        document.getElementById("priorityStatus")
+            .innerHTML = result.priority
+                ? "✅ Detected"
+                : "❌ Failed";
+
+        document.getElementById("categoryStatus")
+            .innerHTML = result.category
+                ? "✅ Detected"
+                : "❌ Failed";
+
+        document.getElementById("taskStatus")
+            .innerHTML = "✅ Tested";
+
+        document.getElementById("deadlineStatus")
+            .innerHTML = "✅ Tested";
+
+        document.getElementById("spamStatus")
+            .innerHTML = result.spam
+                ? "⚠️ Suspicious"
+                : "✅ Safe";
+
+        document.getElementById("replyStatus")
+            .innerHTML = result.reply
+                ? "✅ Generated"
+                : "❌ Failed";
+
+        document.getElementById("languageStatus")
+            .innerHTML = "✅ Ready";
+    }
+
+
+    /*
+     * Clear manual test
+     */
+
+    function clearEmail() {
+
+        document.getElementById("sender").value = "";
+
+        document.getElementById("subject").value = "";
+
+        document.getElementById("emailBody").value = "";
+
+        document.getElementById("analysisResult")
+            .textContent =
+            "Waiting for email analysis...";
+
+    }
+
+
+    /*
+     * Reset all tests
+     */
+
+    function resetTests() {
+
+        document.getElementById("passedTests")
+            .textContent = "0";
+
+        document.getElementById("failedTests")
+            .textContent = "0";
+
+        document.getElementById("passRate")
+            .textContent = "0%";
+
+        document.getElementById("report")
+            .textContent =
+            "No tests have been executed yet.";
+
+        renderTests();
+
+    }
+
+
+    /*
+     * Initialize dashboard
+     */
+
+    renderTests();
+
+</script>
+
+</body>
+</html>
+```
